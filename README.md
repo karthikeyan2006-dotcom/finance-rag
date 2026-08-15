@@ -128,7 +128,7 @@ pip install -r requirements.txt
 
 ```powershell
 ollama serve
-ollama pull qwen3:4b
+ollama pull llama3.2:4b
 ollama pull embeddinggemma
 ```
 
