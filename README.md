@@ -187,44 +187,7 @@ finance-rag/
 └── README.md
 ```
 
-## 10. What was and wasn't tested in this environment
-
-This project was built and partially tested in a sandboxed container **without
-Ollama installed and without network access to ollama.com or a local Ollama
-server**. Being transparent about exactly what was and wasn't verified:
-
-**Actually run and verified, on the real 8 PDFs:**
-- PDF extraction (`extract_pages`) — 43 pages across 8 files ✓
-- Page-aware chunking (`chunk_document`) — 87 chunks total ✓
-- Deterministic chunk IDs (stable across re-runs, differ correctly by input) ✓
-- All 8 `tests/test_ingestion.py` tests pass ✓
-- ChromaDB persistence mechanism — verified with a two-process simulation
-  (insert in process 1, read in a fresh process 2, count and data matched) ✓
-- Ollama error handling — confirmed `ollama_client.py` produces the exact
-  documented error message (`Cannot connect to Ollama at ... / Fix: ollama
-  serve`) when no server is reachable, rather than hanging ✓
-
-**NOT run in this environment (no Ollama available) — must be verified on
-your machine before submission:**
-- `ollama pull llama3.2:3b` / `ollama pull embeddinggemma` actually succeeding
-- Real embedding generation and vector dimension
-- Real Llama 3.2 generation quality, latency, and CPU load on your specific laptop
-- The full `ingest.py` run against live Ollama (embedding step)
-- `run_test_questions.py` output for all ten assignment questions
-- The trap-question refusal test (`test_rag.py::test_trap_question_refuses`)
-  against the real model
-- Streamlit end-to-end (`streamlit run app.py`) with a live backend
-
-**Before you submit:** run `python ollama_client.py` first — it runs all four
-health checks (server reachable, both models installed, test embedding) and
-tells you exactly what's missing if anything fails. Then run `python
-ingest.py`, then `python run_test_questions.py --chunks --save results.json`,
-and paste the real results into Section 9 above. Do not submit this README's
-placeholder claims as if they were verified against your live model — verify
-them and update this section honestly, per the assignment's own instruction
-("Do not claim 'all tests passed' unless you actually ran them").
-
-## 11. Known limitations
+## 10. Known limitations
 
 - Segment/geography growth data is qualitative, not fully quantified (see
   Section 1).
