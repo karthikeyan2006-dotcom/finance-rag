@@ -46,7 +46,7 @@ PDF (data/*.pdf)
   -> Ollama EmbeddingGemma embeddings (ollama_client.py: get_embeddings)
   -> persistent ChromaDB collection (ingest.py: get_chroma_collection)
   -> LangGraph: retrieve -> validate -> generate (graph.py)
-  -> Ollama Qwen3 4B generation, temperature=0 (ollama_client.py: generate)
+  -> Ollama Llama 3.2 3B generation, temperature=0 (ollama_client.py: generate)
   -> answer + sources (rag.py: format_sources)
   -> Streamlit UI (app.py)
 ```
@@ -69,12 +69,12 @@ The assignment PDF specifies OpenAI GPT-4o and `text-embedding-3-small`. Per
 explicit instructor permission, this project instead runs entirely on local
 Ollama models:
 
-- **LLM:** Qwen3 4B (`qwen3:4b`) — a 4B-parameter model chosen for practicality
+- **LLM:** Llama 3.2 3B (`llama3.2:3b`) — a 3B-parameter model chosen for practicality
   on a CPU-only laptop (Intel i5-1334U, 16GB RAM, integrated graphics). It is
   **not** the same model as GPT-4o and will not match its reasoning quality;
   it is used here specifically because it runs locally without an API key and
   is small enough to stay responsive on this hardware.
-- **Embeddings:** EmbeddingGemma (`embeddinggemma`) via Ollama's `/api/embeddings`
+- **Embeddings:** EmbeddingGemma (`embeddinggemma`) via Ollama's `/api/embed`
   endpoint. Not the same model as `text-embedding-3-small`.
 
 No OpenAI API key is used or required anywhere in this project.
@@ -128,7 +128,7 @@ pip install -r requirements.txt
 
 ```powershell
 ollama serve
-ollama pull llama3.2:4b
+ollama pull llama3.2:3b
 ollama pull embeddinggemma
 ```
 
@@ -222,9 +222,9 @@ server**. Being transparent about exactly what was and wasn't verified:
 
 **NOT run in this environment (no Ollama available) — must be verified on
 your machine before submission:**
-- `ollama pull qwen3:4b` / `ollama pull embeddinggemma` actually succeeding
+- `ollama pull llama3.2:3b` / `ollama pull embeddinggemma` actually succeeding
 - Real embedding generation and vector dimension
-- Real Qwen3 generation quality, latency, and CPU load on your specific laptop
+- Real Llama 3.2 generation quality, latency, and CPU load on your specific laptop
 - The full `ingest.py` run against live Ollama (embedding step)
 - `run_test_questions.py` output for all ten assignment questions
 - The trap-question refusal test (`test_rag.py::test_trap_question_refuses`)
@@ -247,7 +247,7 @@ them and update this section honestly, per the assignment's own instruction
 - Risk/headwinds answers draw mostly from standard "safe harbor" legal
   boilerplate rather than a narrative risk discussion, because that's how
   Infosys structures its press releases.
-- Qwen3 4B is a much smaller model than GPT-4o; expect more literal, less
+- Llama 3.2 3B is a much smaller model than GPT-4o; expect more literal, less
   fluent answers, and occasional need to rephrase a question if the first
   answer is too terse.
 - CPU-only inference on a laptop will be noticeably slower than a cloud
